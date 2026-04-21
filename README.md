@@ -26,13 +26,14 @@ python3 collect_news.py "keyword1" "keyword2"
 - `--max`: Maximum number of articles to collect per keyword (default: 100).
 - `--output`: Output JSON file name (default: `news_results.json`).
 - `--delay`: Base delay in seconds between keyword searches to avoid blocking (default: 2.0).
+- `--period`: Fetch news from a specific period (e.g., '1h' for the last hour, '24h' for the last day, '7d' for the last week).
 
 ### Example
 
-To collect 10 articles each about "SpaceX" and "Tesla":
+To collect 10 articles each about "SpaceX" and "Tesla" from the last 24 hours:
 
 ```bash
-python3 collect_news.py "SpaceX" "Tesla" --max 10
+python3 collect_news.py "SpaceX" "Tesla" --max 10 --period 24h
 ```
 
 The results will be saved in `news_results.json`, organized by keyword.

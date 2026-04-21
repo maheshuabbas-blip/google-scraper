@@ -4,14 +4,15 @@ import time
 import random
 from gnews import GNews
 
-def collect_news(keyword, max_results=100):
+def collect_news(keyword, max_results=100, period=None):
     """
     Searches for news articles using the provided keyword and returns up to max_results articles.
     """
-    print(f"Searching for news articles related to: '{keyword}'...")
+    period_msg = f" from the last {period}" if period else ""
+    print(f"Searching for news articles related to: '{keyword}'{period_msg}...")
 
     # Initialize GNews
-    google_news = GNews(max_results=max_results)
+    google_news = GNews(max_results=max_results, period=period)
 
     # Fetch news
     articles = google_news.get_news(keyword)
@@ -33,6 +34,7 @@ def main():
     parser.add_argument("--max", type=int, default=100, help="Maximum number of articles to collect per keyword (default: 100).")
     parser.add_argument("--output", default="news_results.json", help="Output JSON file name (default: news_results.json).")
     parser.add_argument("--delay", type=float, default=2.0, help="Base delay in seconds between keyword searches to avoid blocking (default: 2.0).")
+    parser.add_argument("--period", help="Fetch news from a specific period (e.g., '1h', '24h', '7d').")
 
     args = parser.parse_args()
 
@@ -48,7 +50,7 @@ def main():
                 print(f"Waiting {sleep_time:.2f} seconds before next search...")
                 time.sleep(sleep_time)
 
-            articles = collect_news(keyword, max_results=args.max)
+            articles = collect_news(keyword, max_results=args.max, period=args.period)
             all_results[keyword] = articles
 
         save_to_json(all_results, args.output)
